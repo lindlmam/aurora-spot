@@ -15,7 +15,7 @@ const tx=(p,s)=>p.textContent(s),S=(p,n,f)=>p.screenshot({path:`${OUT}/${n}.png`
 
 const show=async(p,n,f)=>{console.log('\n'+n,'|',await tx(p,'#hereh'));for(const b of await p.locator('#two button').all())console.log('  ',(await b.innerText()).replace(/\n/g,' / '));await S(p,f)};
 const jobs={
-a:async()=>{const p=await mk({geo:[69.6512,18.9553]});await show(p,'TROMSO','t1');for(const w of['west','east']){await p.click(`[data-w=${w}]`);await p.waitForTimeout(200);console.log(w,(await p.locator('#opts').innerText()).replace(/\n+/g,' / ').slice(0,1500));await p.locator('#two').scrollIntoViewIfNeeded();await S(p,'t_'+w,1)}
+a:async()=>{const p=await mk({geo:[69.6512,18.9553]});await show(p,'TROMSO','t1');for(const w of['west','east']){await p.click(`[data-w=${w}]`);await p.waitForTimeout(200);console.log(w,(await p.locator('#opts').innerText()).replace(/\n+/g,' / ').slice(0,1500));await p.locator('#two').scrollIntoViewIfNeeded();await S(p,'t_'+w,1)}await p.selectOption('#ps','16');await p.selectOption('#pe','30');await S(p,'long',1);
  for(const[f,n]of[['sommaroy','t2'],['malangen','t3'],['laksvatn','t4'],['nordkjosbotn','t5'],['holt','t6'],['skibotn','t7'],['kilpisjarvi','t8'],['oteren','t9'],['breivik','t10']]){await p.selectOption('#from',f);await p.waitForTimeout(150);await show(p,f,n)}
  console.log('width',await p.evaluate(()=>document.documentElement.scrollWidth))},
 b:async()=>{const p=await mk({geo:[69.2412,19.5047]});await show(p,'GPS NKB','n1');await p.locator('.chips button').first().click();await p.waitForTimeout(1500);console.log('OPENED',await tx(p,'#pname'),await tx(p,'#pcn'));await tab(p,'map',2000);await S(p,'n2')}};
