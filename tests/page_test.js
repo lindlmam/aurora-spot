@@ -1,0 +1,24 @@
+// Opens the page at phone size with the last pipeline run and live sources. Needs playwright-core and google-chrome. Usage: node page_test.js [screenshot folder]
+const {chromium}=require('playwright-core'),fs=require('fs'),http=require('http'),path=require('path'),{execFile}=require('child_process');
+const SITE=path.join(__dirname,'../site'),OUT=process.argv[2]||'/tmp/shots';fs.mkdirSync(OUT,{recursive:true});
+const TY={'.html':'text/html','.json':'application/json','.js':'text/javascript','.png':'image/png','.webmanifest':'application/json'};let down=false;
+const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0],f=path.join(SITE,u.endsWith('/')?u+'index.html':u);if(down||!fs.existsSync(f)){r.writeHead(down?500:404);if(down)q.socket.destroy();return r.end()}r.writeHead(200,{'content-type':TY[path.extname(f)]||'text/plain'});fs.createReadStream(f).pipe(r)}).listen(8123);
+const seen={},memo={};
+// External requests go through curl, so the proxy and certificates of the machine apply.
+const ext=(q)=>memo[q.url().replace(/[?&]t=\d+$/,'')]??=new Promise(res=>{const h=q.headers(),a=['-s','-m','25','--compressed','-A',h['user-agent']||'x','-w','\n%{http_code} %{content_type}','-o','-'];if(h.origin)a.push('-H','Origin: '+h.origin);if(h.referer)a.push('-H','Referer: '+h.referer);a.push(q.url());
+ execFile('curl',a,{encoding:'buffer',maxBuffer:3e7},(e,o)=>{const i=o.lastIndexOf(10),[c,t]=o.subarray(i+1).toString().split(' ');const host=new URL(q.url()).host;(seen[host]??={})[c]=(seen[host][c]||0)+1;res({status:+c||502,body:o.subarray(0,i),headers:{'content-type':t||'','access-control-allow-origin':'*'}})})});
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const mk=async(o={})=>{const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1.5,serviceWorkers:o.sw?'allow':'block',...(o.geo?{geolocation:{latitude:o.geo[0],longitude:o.geo[1]},permissions:['geolocation']}:{})});const p=await c.newPage();p.on('pageerror',x=>console.log('PAGEERR',x.message));
+ await p.route(u=>u.host!=='localhost:8123',async r=>/fonts|googleapis/.test(r.request().url())||o.noext?r.abort():r.fulfill(await ext(r.request())));
+ if(o.at)await p.clock.install({time:new Date(o.at)});await p.goto('http://localhost:8123/');await p.waitForFunction(()=>!document.getElementById('now').disabled,null,{timeout:50000});await p.waitForTimeout(o.geo?1500:300);return p};
+const tx=(p,s)=>p.textContent(s),S=(p,n,f)=>p.screenshot({path:`${OUT}/${n}.png`,fullPage:!!f}),tab=async(p,t,w=1500)=>{await p.click(`#bar [data-t=${t}]`);await p.waitForTimeout(w)};
+const jobs={
+tromso:async()=>{const p=await mk({geo:[69.6512,18.9553]});console.log('TROMSO',await tx(p,'#when'),'|',await tx(p,'#state'),'|',await tx(p,'#loc'),'|',await tx(p,'#hereh'),'|',await p.inputValue('#from'));await S(p,'s1');
+ await tab(p,'map');await S(p,'s2');await tab(p,'radar',4000);await S(p,'s3');await p.click('#v-satellite');await p.waitForTimeout(5000);await S(p,'s4');console.log('SAT',await tx(p,'#vt'));await tab(p,'cams',5000);await S(p,'s5');console.log('CAMS loaded',await p.evaluate(()=>[...document.querySelectorAll('#clist img')].filter(i=>i.naturalWidth).length),'of',await p.locator('#clist button').count());await tab(p,'aurora',300);await S(p,'s6');console.log('width',await p.evaluate(()=>document.documentElement.scrollWidth))},
+nkb:async()=>{const p=await mk({geo:[69.2412,19.5047]});console.log('NKB',await tx(p,'#loc'),'|',await tx(p,'#head'),'|',await tx(p,'#hereh'),'|',(await tx(p,'#opts')).slice(0,200));await S(p,'s7');await p.locator('.dir .p').first().click();await p.waitForTimeout(3000);await S(p,'s8',1);console.log('PLACE',await tx(p,'#psub'));await p.click('#back');await p.selectOption('#from','skibotn');console.log('HAND',await tx(p,'#hereh'),'|loc hidden',await p.isHidden('#loc'));await p.click('[data-m=private]');await p.selectOption('#pe','30');console.log('PRIVATE',await tx(p,'#sum'))},
+denied:async()=>{const p=await mk({});console.log('NO GEO',await tx(p,'#loc'),'|',await p.inputValue('#from'))},
+noext:async()=>{const p=await mk({noext:1});console.log('SOURCES DOWN',await tx(p,'#state'),'|',await tx(p,'#when'));await tab(p,'aurora',200);console.log(await tx(p,'#sw'))},
+tomorrow:async()=>{const p=await mk({noext:1,at:'2030-01-05T18:00:00Z'});console.log('OTHER DAY',await tx(p,'#noneh'),'|plan hidden',await p.isHidden('#plan'))}};
+await Promise.all(Object.entries(jobs).map(([n,j])=>j().catch(x=>console.log('FAIL',n,x.message.slice(0,300)))));
+{const p=await mk({sw:1,noext:1});await p.waitForTimeout(800);await p.reload();await p.waitForTimeout(1500);down=true;await p.reload().catch(x=>console.log('reload',x.message));await p.waitForTimeout(1500);console.log('OFFLINE',await tx(p,'#when'),'|',await tx(p,'#head'),'|',await tx(p,'#noneh'))}
+console.log(JSON.stringify(seen));await b.close();srv.close();process.exit()})();

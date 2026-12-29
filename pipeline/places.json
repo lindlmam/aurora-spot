@@ -1,0 +1,19 @@
+[
+ {"id":"kattfjordeidet","name":"Kattfjordeidet","area":"Kvaløya, quick fix","side":"coast","dir":"west","lat":69.6491,"lon":18.4981},
+ {"id":"sommaroy","name":"Sommarøy","area":"Kvaløya west","side":"coast","dir":"west","lat":69.6334,"lon":18.0074},
+ {"id":"hansnes","name":"Hansnes","area":"Ringvassøya","side":"coast","dir":"north","lat":69.967,"lon":19.6275},
+ {"id":"dafjord","name":"Dåfjord","area":"Ringvassøya","side":"coast","dir":"north","lat":69.9926,"lon":19.4046},
+ {"id":"breivik","name":"Breivikeidet","area":"East of Tromsø","side":"coast","dir":"east","lat":69.6561,"lon":19.5676},
+ {"id":"malangen","name":"Malangen","area":"Mestervik","side":"coast","dir":"south","lat":69.3283,"lon":18.9325},
+ {"id":"nordkjosbotn","name":"Nordkjosbotn","area":"Balsfjord, junction","side":"inland","dir":"balsfjord","lat":69.2192,"lon":19.5547},
+ {"id":"hatteng","name":"Hatteng","area":"Storfjord","side":"inland","dir":"finland","lat":69.2707,"lon":19.9595},
+ {"id":"skibotn","name":"Skibotn","area":"Lyngenfjord","side":"inland","dir":"finland","lat":69.3908,"lon":20.2675},
+ {"id":"lullefjellet","name":"Lullefjellet","area":"E8, Skibotndalen","side":"inland","dir":"finland","lat":69.3135,"lon":20.3853},
+ {"id":"border","name":"Finnish border","area":"E8, the pass","side":"inland","dir":"finland","lat":69.1034,"lon":20.7471},
+ {"id":"kilpisjarvi","name":"Kilpisjärvi","area":"E8, Finland","side":"inland","dir":"finland","lat":69.0484,"lon":20.7985},
+ {"id":"kelottijarvi","name":"Kelottijärvi","area":"E8, Finland, far","side":"inland","dir":"finland","lat":68.52,"lon":22.02,"extra":true},
+ {"id":"karesuvanto","name":"Karesuvanto","area":"E8, Finland, far","side":"inland","dir":"finland","lat":68.45,"lon":22.48,"extra":true},
+ {"id":"tamok","name":"Tamok","area":"Tamokdalen","side":"inland","dir":"tamok","lat":69.0935,"lon":19.6278},
+ {"id":"dividalen","name":"Dividalen","area":"Inner Troms","side":"inland","dir":"tamok","lat":68.9262,"lon":19.5178},
+ {"id":"setermoen","name":"Setermoen","area":"E6 south","side":"inland","dir":"tamok","lat":68.8609,"lon":18.3483,"extra":true}
+]

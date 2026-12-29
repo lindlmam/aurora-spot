@@ -1,0 +1,253 @@
+[
+ {
+  "id": "kattfjordeidet",
+  "name": "Kattfjordeidet",
+  "area": "Kvaløya, quick fix",
+  "side": "coast",
+  "dir": "west",
+  "lat": 69.6491,
+  "lon": 18.4981,
+  "drive": 34,
+  "via": []
+ },
+ {
+  "id": "sommaroy",
+  "name": "Sommarøy",
+  "area": "Kvaløya west",
+  "side": "coast",
+  "dir": "west",
+  "lat": 69.6334,
+  "lon": 18.0074,
+  "drive": 70,
+  "via": [
+   "kattfjordeidet"
+  ]
+ },
+ {
+  "id": "hansnes",
+  "name": "Hansnes",
+  "area": "Ringvassøya",
+  "side": "coast",
+  "dir": "north",
+  "lat": 69.967,
+  "lon": 19.6275,
+  "drive": 73,
+  "via": []
+ },
+ {
+  "id": "dafjord",
+  "name": "Dåfjord",
+  "area": "Ringvassøya",
+  "side": "coast",
+  "dir": "north",
+  "lat": 69.9926,
+  "lon": 19.4046,
+  "drive": 71,
+  "via": []
+ },
+ {
+  "id": "breivik",
+  "name": "Breivikeidet",
+  "area": "East of Tromsø",
+  "side": "coast",
+  "dir": "east",
+  "lat": 69.6561,
+  "lon": 19.5676,
+  "drive": 46,
+  "via": []
+ },
+ {
+  "id": "malangen",
+  "name": "Malangen",
+  "area": "Mestervik",
+  "side": "coast",
+  "dir": "south",
+  "lat": 69.3283,
+  "lon": 18.9325,
+  "drive": 81,
+  "via": []
+ },
+ {
+  "id": "nordkjosbotn",
+  "name": "Nordkjosbotn",
+  "area": "Balsfjord, junction",
+  "side": "inland",
+  "dir": "balsfjord",
+  "lat": 69.2192,
+  "lon": 19.5547,
+  "drive": 70,
+  "via": [
+   "laksvatn"
+  ]
+ },
+ {
+  "id": "hatteng",
+  "name": "Hatteng",
+  "area": "Storfjord",
+  "side": "inland",
+  "dir": "finland",
+  "lat": 69.2707,
+  "lon": 19.9595,
+  "drive": 94,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "oteren"
+  ]
+ },
+ {
+  "id": "skibotn",
+  "name": "Skibotn",
+  "area": "Lyngenfjord",
+  "side": "inland",
+  "dir": "finland",
+  "lat": 69.3908,
+  "lon": 20.2675,
+  "drive": 118,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "oteren",
+   "hatteng"
+  ]
+ },
+ {
+  "id": "lullefjellet",
+  "name": "Lullefjellet",
+  "area": "E8, Skibotndalen",
+  "side": "inland",
+  "dir": "finland",
+  "lat": 69.3135,
+  "lon": 20.3853,
+  "drive": 122,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "oteren",
+   "hatteng"
+  ]
+ },
+ {
+  "id": "border",
+  "name": "Finnish border",
+  "area": "E8, the pass",
+  "side": "inland",
+  "dir": "finland",
+  "lat": 69.1034,
+  "lon": 20.7471,
+  "drive": 148,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "oteren",
+   "hatteng",
+   "lullefjellet"
+  ]
+ },
+ {
+  "id": "kilpisjarvi",
+  "name": "Kilpisjärvi",
+  "area": "E8, Finland",
+  "side": "inland",
+  "dir": "finland",
+  "lat": 69.0484,
+  "lon": 20.7985,
+  "drive": 156,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "oteren",
+   "hatteng",
+   "lullefjellet",
+   "border"
+  ]
+ },
+ {
+  "id": "kelottijarvi",
+  "name": "Kelottijärvi",
+  "area": "E8, Finland, far",
+  "side": "inland",
+  "dir": "finland",
+  "lat": 68.52,
+  "lon": 22.02,
+  "extra": true,
+  "drive": 236,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "oteren",
+   "hatteng",
+   "lullefjellet",
+   "border",
+   "kilpisjarvi",
+   "saarikoski"
+  ]
+ },
+ {
+  "id": "karesuvanto",
+  "name": "Karesuvanto",
+  "area": "E8, Finland, far",
+  "side": "inland",
+  "dir": "finland",
+  "lat": 68.45,
+  "lon": 22.48,
+  "extra": true,
+  "drive": 255,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "oteren",
+   "hatteng",
+   "lullefjellet",
+   "border",
+   "kilpisjarvi",
+   "saarikoski",
+   "kelottijarvi"
+  ]
+ },
+ {
+  "id": "tamok",
+  "name": "Tamok",
+  "area": "Tamokdalen",
+  "side": "inland",
+  "dir": "tamok",
+  "lat": 69.0935,
+  "lon": 19.6278,
+  "drive": 97,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn"
+  ]
+ },
+ {
+  "id": "dividalen",
+  "name": "Dividalen",
+  "area": "Inner Troms",
+  "side": "inland",
+  "dir": "tamok",
+  "lat": 68.9262,
+  "lon": 19.5178,
+  "drive": 128,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "tamok"
+  ]
+ },
+ {
+  "id": "setermoen",
+  "name": "Setermoen",
+  "area": "E6 south",
+  "side": "inland",
+  "dir": "tamok",
+  "lat": 68.8609,
+  "lon": 18.3483,
+  "extra": true,
+  "drive": 156,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "heia"
+  ]
+ }
+]
