@@ -6,6 +6,7 @@ Shows where to drive from Tromsø tonight to see the northern lights: https://li
 - Places are in `pipeline/places.json` (then run `pipeline/routes.py`), cameras in `pipeline/cams.json`. Each place has a group in `dir`; `HUB` in `site/index.html` says which groups each direction leads to, seen from each junction.
 - `site/base.json` (coast, lakes, roads, borders) and `site/poi.json` (parking, toilets, fuel, viewpoints) come from `tools/base_map.py`, made from Overture Maps and OpenStreetMap data (ODbL). `site/vendor/` holds Leaflet 1.9.4.
 - Places a visitor adds are saved only in their own browser.
-- Test: `bash pipeline/run.sh site/data`, then `node tests/page_test.js` and `node tests/map_test.js` and `node tests/ways_test.js` (which way to drive, from different places).
+- The SOS page is plain HTML in `site/index.html` with its own small script, so it opens even when the forecast cannot load. Numbers were checked on 29 December 2026; check them again now and then.
+- Test: `bash pipeline/run.sh site/data`, then `node tests/page_test.js` and `node tests/map_test.js` and `node tests/sos_test.js`, `node tests/ways_test.js` (which way to drive, from different places).
 
 The page never shows old data as tonight's. GitHub stops the schedule when a repository has had no commits for 60 days. Any commit starts it again.

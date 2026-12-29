@@ -1,0 +1,24 @@
+// Opens the page at phone size with the last pipeline run and live sources. Needs playwright-core and google-chrome. Usage: node page_test.js [screenshot folder]
+const {chromium}=require('playwright-core'),fs=require('fs'),http=require('http'),path=require('path'),{execFile}=require('child_process');
+const SITE=path.join(__dirname,'../site'),OUT=process.argv[2]||'/tmp/shots';fs.mkdirSync(OUT,{recursive:true});
+const TY={'.html':'text/html','.json':'application/json','.js':'text/javascript','.css':'text/css','.css':'text/css','.png':'image/png','.webmanifest':'application/json'};let down=false;
+const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0],f=path.join(SITE,u.endsWith('/')?u+'index.html':u);if(down||!fs.existsSync(f)){r.writeHead(down?500:404);if(down)q.socket.destroy();return r.end()}r.writeHead(200,{'content-type':TY[path.extname(f)]||'text/plain'});if(f.endsWith('index.html'))r.end(fs.readFileSync(f,'utf8').replace(/\nrefresh\(\);/,'\nfor(const k of ["lm","doc","busy","ov"])Object.defineProperty(window,k,{get:()=>eval(k)});\nrefresh();'));else fs.createReadStream(f).pipe(r)}).listen(8126);
+const seen={},memo={};
+// External requests go through curl, so the proxy and certificates of the machine apply.
+const ext=(q)=>memo[q.url().replace(/[?&]t=\d+$/,'')]??=new Promise(res=>{const h=q.headers(),a=['-s','-m','25','--compressed','-A',h['user-agent']||'x','-w','\n%{http_code} %{content_type}','-o','-'];if(h.origin)a.push('-H','Origin: '+h.origin);if(h.referer)a.push('-H','Referer: '+h.referer);a.push(q.url());
+ execFile('curl',a,{encoding:'buffer',maxBuffer:3e7},(e,o)=>{const i=o.lastIndexOf(10),[c,t]=o.subarray(i+1).toString().split(' ');const host=new URL(q.url()).host;(seen[host]??={})[c]=(seen[host][c]||0)+1;res({status:+c||502,body:o.subarray(0,i),headers:{'content-type':t||'','access-control-allow-origin':'*'}})})});
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const mk=async(o={})=>{const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:1.5,serviceWorkers:o.sw?'allow':'block',...(o.geo?{geolocation:{latitude:o.geo[0],longitude:o.geo[1]},permissions:['geolocation']}:{})});const p=await c.newPage();p.on('pageerror',x=>console.log('PAGEERR',x.message));
+ await p.route(u=>u.host!=='localhost:8126',async r=>/fonts|googleapis/.test(r.request().url())||o.noext?r.abort():r.fulfill(await ext(r.request())));
+ if(o.at)await p.clock.install({time:new Date(o.at)});await p.goto('http://localhost:8126/');await p.waitForFunction(()=>!document.getElementById('now').disabled,null,{timeout:50000});await p.waitForTimeout(o.geo?1500:300);return p};
+const tx=(p,s)=>p.textContent(s),S=(p,n,f)=>p.screenshot({path:`${OUT}/${n}.png`,fullPage:!!f}),tab=async(p,t,w=1500)=>{await p.click(`#bar [data-t=${t}]`);await p.waitForTimeout(w)};
+
+const jobs={
+sos:async()=>{const p=await mk({geo:[69.2412345,19.5047]});await S(p,'e1');await p.evaluate(()=>scrollTo(0,1500));await p.waitForTimeout(200);await S(p,'e2');console.log('BAR stays',await p.evaluate(()=>document.getElementById('topbar').getBoundingClientRect().top),'y',await p.evaluate(()=>scrollY));
+ await p.click('#sosb');await p.waitForTimeout(800);await S(p,'e3');console.log('POS',await tx(p,'#sospos'));console.log(await p.evaluate(()=>[...document.querySelectorAll('#sos a[href^=tel]')].map(a=>a.getAttribute('href')+' = '+a.innerText.replace(/\n/g,' / ')).join('\n')));
+ await p.click('#ownb');await p.fill('#ownn','Boss <i>');await p.fill('#ownt','+47 12 34 56 78');await p.click('#owns');console.log('OWN',await p.innerHTML('#ownl'));
+ await p.evaluate(()=>{const s=document.getElementById('sos');s.style.position='static';document.documentElement.style.overflow=''});await S(p,'e4',1);await p.evaluate(()=>document.getElementById('sos').style.position='');
+ await p.click('#ownl button');await p.click('#ownl button');console.log('OWN after delete',JSON.stringify(await p.innerHTML('#ownl')));await p.click('#sosx');console.log('CLOSED',await p.isHidden('#sos'),await p.evaluate(()=>scrollY));for(const t of['map','radar','cams','aurora']){await tab(p,t,1200);console.log(t,'buttons',await p.isVisible('#now'),await p.isVisible('#sosb'))}await tab(p,'map',500);await S(p,'e5');console.log('width',await p.evaluate(()=>document.documentElement.scrollWidth))},
+offline:async()=>{const p=await mk({sw:1,noext:1});await p.waitForTimeout(800);await p.reload();await p.waitForTimeout(1500);down=true;await p.reload().catch(()=>{});await p.waitForTimeout(1000);await p.click('#sosb');console.log('OFFLINE SOS',await p.isVisible('#sos .big1'),await tx(p,'#sospos'));down=false}};
+await jobs.sos().catch(x=>console.log('FAIL',x.message.slice(0,300)));await jobs.offline().catch(x=>console.log('FAIL',x.message.slice(0,300)));
+console.log(JSON.stringify(seen));await b.close();srv.close();process.exit()})();
