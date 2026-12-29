@@ -63,6 +63,19 @@ def space():
     return {"time": t + "Z", "windTime": w[-1][0] + "Z", "source": m[-1][1]["source"], "bz": avg("bz_gsm"), "bt": avg("bt"), "speed": round(sp), "density": lw.get("proton_density"),
             "eta": round(1.5e6/sp/60), "series": [[a + "Z", r["bz_gsm"]] for a, r in m if a >= since][::4], "ovation": ov, "power": hp}
 
+def enlil(hours):
+    """Solar wind speed and density at Earth from NOAA's WSA-Enlil model, one value per hour (mean over that hour)."""
+    with urllib.request.urlopen(urllib.request.Request("https://services.swpc.noaa.gov/json/enlil_time_series.json", headers=UA), timeout=40) as r:
+        made = parsedate_to_datetime(r.headers["Last-Modified"]); rows = json.load(r)
+    if datetime.now(UTC) - made > timedelta(hours=36): raise RuntimeError(f"solar wind forecast is from {made}")
+    t = [(datetime.fromisoformat(x["time_tag"]).replace(tzinfo=UTC), x) for x in rows]
+    def at(h, k):
+        v = [x[k] for a, x in t if abs(a - h) <= timedelta(minutes=30) and x.get(k) is not None]
+        return round(sum(v)/len(v), 1) if v else None
+    out = {"time": made.isoformat(), "speed": [at(h, "v_r") for h in hours], "density": [at(h, "earth_particles_per_cm3") for h in hours], "now": {"speed": at(datetime.now(UTC), "v_r")}}
+    if not any(out["speed"]): raise RuntimeError("no values for tonight")
+    return out
+
 def cams_for(s, cams):
     """Cameras chosen by hand for a place (covers in cams.json), otherwise the nearest ones: 4 of the sky and 2 of the road."""
     kind = ("sky", "town", "road"); c = sorted((c for c in cams if s["id"] in c["covers"]), key=lambda c: (kind.index(c["kind"]), c["covers"].index(s["id"])))
@@ -145,6 +158,12 @@ def main(out):
         print("Solar wind failed", repr(e), file=sys.stderr); sw = None
         checks.append({"source": "Solar wind satellite, NOAA", "time": stamp(), "ok": False, "says": "Could not be reached."})
 
+    try:
+        en = enlil(hours); checks.append({"source": "Solar wind forecast, NOAA WSA-Enlil", "time": datetime.fromisoformat(en["time"]).astimezone(OSLO).strftime("%H:%M"), "ok": True, "says": "Speed and density for the night. The timing is uncertain."})
+    except Exception as e:
+        print("Enlil failed", repr(e), file=sys.stderr); en = None
+        checks.append({"source": "Solar wind forecast, NOAA WSA-Enlil", "time": stamp(), "ok": False, "says": "Could not be reached."})
+
     ms = [moon(t, 69.4, 19.5) for t in hours]
     lit = ms[24 - BASE][1]
     out_spots = []
@@ -189,7 +208,7 @@ def main(out):
             "cams": [[c["doc"], c["id"]] for c in cams_for(s, cams)]})
     out_spots.sort(key=lambda s: -(s["best"]["score"] if s["best"] else -999))
     doc = {"date": str(day), "updatedAt": datetime.now(UTC).isoformat(timespec="seconds"), "hours": [h % 24 for h in range(BASE, END+1)], "h0": BASE,
-           "spots": out_spots, "mins": {p["id"]: p["drive"] for p in points}, "tt": tt, "pos": {p["id"]: [p["lat"], p["lon"]] for p in points}, "names": {p["id"]: p["name"] for p in points}, "kp": kp, "space": sw, "moon": {"lit": round(100*lit), "alt": [round(m[0], 1) for m in ms]}, "checks": checks, "t0": keys[0] + "Z", "cameras": camera_check(cams)}
+           "spots": out_spots, "mins": {p["id"]: p["drive"] for p in points}, "tt": tt, "pos": {p["id"]: [p["lat"], p["lon"]] for p in points}, "names": {p["id"]: p["name"] for p in points}, "kp": kp, "enlil": en, "space": sw, "moon": {"lit": round(100*lit), "alt": [round(m[0], 1) for m in ms]}, "checks": checks, "t0": keys[0] + "Z", "cameras": camera_check(cams)}
     Path(out).write_text(json.dumps(doc, ensure_ascii=False))
     hh = lambda h: f"{int(h)%24:02d}:{round(h%1*60)%60:02d}"
     print("space", sw and {k: v for k, v in sw.items() if k != "series"}); print(day, "moon lit", doc["moon"]["lit"], "alt", doc["moon"]["alt"], "kp", kp)
