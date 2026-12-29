@@ -1,21 +1,130 @@
 [
  {
+  "id": "skulsfjord",
+  "name": "Skulsfjord",
+  "area": "Kvaløya north",
+  "dir": "kvnorth",
+  "lat": 69.801,
+  "lon": 18.7523,
+  "drive": 32,
+  "via": []
+ },
+ {
+  "id": "kvaloyvagen",
+  "name": "Kvaløyvågen",
+  "area": "Kvaløya north",
+  "dir": "kvnorth",
+  "lat": 69.852,
+  "lon": 18.822,
+  "drive": 46,
+  "via": []
+ },
+ {
+  "id": "skarsfjord",
+  "name": "Skarsfjord",
+  "area": "Ringvassøya west",
+  "dir": "ringv",
+  "lat": 69.9673,
+  "lon": 18.8476,
+  "drive": 62,
+  "via": []
+ },
+ {
+  "id": "hessfjord",
+  "name": "Hessfjord",
+  "area": "Ringvassøya east",
+  "dir": "ringv",
+  "lat": 69.9459,
+  "lon": 19.4694,
+  "drive": 64,
+  "via": []
+ },
+ {
+  "id": "hansnes",
+  "name": "Hansnes",
+  "area": "Ringvassøya",
+  "dir": "ringv",
+  "lat": 69.967,
+  "lon": 19.6275,
+  "drive": 73,
+  "via": [
+   "hessfjord"
+  ]
+ },
+ {
+  "id": "dafjord",
+  "name": "Dåfjord",
+  "area": "Ringvassøya",
+  "dir": "ringv",
+  "lat": 69.9926,
+  "lon": 19.4046,
+  "drive": 71,
+  "via": [
+   "hessfjord"
+  ]
+ },
+ {
+  "id": "mikkelvik",
+  "name": "Mikkelvik",
+  "area": "Ringvassøya north",
+  "dir": "ringv",
+  "lat": 70.0632,
+  "lon": 19.0425,
+  "drive": 97,
+  "via": [
+   "hessfjord"
+  ]
+ },
+ {
+  "id": "ersfjordbotn",
+  "name": "Ersfjordbotn",
+  "area": "Kvaløya middle",
+  "dir": "kvmid",
+  "lat": 69.6938,
+  "lon": 18.6212,
+  "drive": 30,
+  "via": []
+ },
+ {
   "id": "kattfjordeidet",
   "name": "Kattfjordeidet",
-  "area": "Kvaløya, quick fix",
-  "side": "coast",
-  "dir": "west",
+  "area": "Kvaløya middle, quick fix",
+  "dir": "kvmid",
   "lat": 69.6491,
   "lon": 18.4981,
   "drive": 34,
   "via": []
  },
  {
+  "id": "grotfjord",
+  "name": "Grøtfjord",
+  "area": "Kvaløya west coast",
+  "dir": "kvwest",
+  "lat": 69.757,
+  "lon": 18.5015,
+  "drive": 46,
+  "via": [
+   "ersfjordbotn"
+  ]
+ },
+ {
+  "id": "tromvik",
+  "name": "Tromvik",
+  "area": "Kvaløya west coast",
+  "dir": "kvwest",
+  "lat": 69.777,
+  "lon": 18.3989,
+  "drive": 57,
+  "via": [
+   "ersfjordbotn",
+   "grotfjord"
+  ]
+ },
+ {
   "id": "sommaroy",
   "name": "Sommarøy",
-  "area": "Kvaløya west",
-  "side": "coast",
-  "dir": "west",
+  "area": "Kvaløya west coast",
+  "dir": "kvwest",
   "lat": 69.6334,
   "lon": 18.0074,
   "drive": 70,
@@ -24,55 +133,131 @@
   ]
  },
  {
-  "id": "hansnes",
-  "name": "Hansnes",
-  "area": "Ringvassøya",
-  "side": "coast",
-  "dir": "north",
-  "lat": 69.967,
-  "lon": 19.6275,
-  "drive": 73,
+  "id": "straumsbukta",
+  "name": "Straumsbukta",
+  "area": "Kvaløya south",
+  "dir": "kvsouth",
+  "lat": 69.5721,
+  "lon": 18.6527,
+  "drive": 47,
   "via": []
  },
  {
-  "id": "dafjord",
-  "name": "Dåfjord",
-  "area": "Ringvassøya",
-  "side": "coast",
-  "dir": "north",
-  "lat": 69.9926,
-  "lon": 19.4046,
-  "drive": 71,
+  "id": "vikran",
+  "name": "Vikran",
+  "area": "Through the tunnel from Kvaløya",
+  "dir": "kvsouth",
+  "lat": 69.5429,
+  "lon": 18.7682,
+  "drive": 45,
   "via": []
  },
  {
-  "id": "breivik",
-  "name": "Breivikeidet",
-  "area": "East of Tromsø",
-  "side": "coast",
-  "dir": "east",
-  "lat": 69.6561,
-  "lon": 19.5676,
-  "drive": 46,
-  "via": []
+  "id": "mortenhals",
+  "name": "Mortenhals",
+  "area": "Malangen",
+  "dir": "malangen",
+  "lat": 69.4,
+  "lon": 18.5959,
+  "drive": 78,
+  "via": [
+   "vikran"
+  ]
  },
  {
   "id": "malangen",
-  "name": "Malangen",
-  "area": "Mestervik",
-  "side": "coast",
-  "dir": "south",
+  "name": "Mestervik",
+  "area": "Malangen",
+  "dir": "malangen",
   "lat": 69.3283,
   "lon": 18.9325,
   "drive": 81,
   "via": []
  },
  {
+  "id": "storsteinnes",
+  "name": "Storsteinnes",
+  "area": "Balsfjord",
+  "dir": "malangen",
+  "lat": 69.241,
+  "lon": 19.2343,
+  "drive": 87,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn"
+  ]
+ },
+ {
+  "id": "tonsvik",
+  "name": "Tønsvik",
+  "area": "Mainland north",
+  "dir": "oldervik",
+  "lat": 69.743,
+  "lon": 19.1719,
+  "drive": 25,
+  "via": []
+ },
+ {
+  "id": "oldervik",
+  "name": "Oldervik",
+  "area": "Mainland north",
+  "dir": "oldervik",
+  "lat": 69.757,
+  "lon": 19.676,
+  "drive": 55,
+  "via": [
+   "tonsvik"
+  ]
+ },
+ {
+  "id": "breivik",
+  "name": "Breivikeidet",
+  "area": "East of Tromsø",
+  "dir": "breivik",
+  "lat": 69.6561,
+  "lon": 19.5676,
+  "drive": 46,
+  "via": []
+ },
+ {
+  "id": "laksvatn",
+  "name": "Laksvatn",
+  "area": "E8 south",
+  "dir": "laks",
+  "lat": 69.3759,
+  "lon": 19.3739,
+  "drive": 52,
+  "via": []
+ },
+ {
+  "id": "lakselvdalen",
+  "name": "Lakselvdalen",
+  "area": "Below the Lyngen Alps",
+  "dir": "laks",
+  "lat": 69.356,
+  "lon": 19.6182,
+  "drive": 77,
+  "via": [
+   "laksvatn"
+  ]
+ },
+ {
+  "id": "lakselvbukt",
+  "name": "Lakselvbukt",
+  "area": "Ullsfjord",
+  "dir": "laks",
+  "lat": 69.4331,
+  "lon": 19.6474,
+  "drive": 73,
+  "via": [
+   "laksvatn"
+  ]
+ },
+ {
   "id": "nordkjosbotn",
   "name": "Nordkjosbotn",
   "area": "Balsfjord, junction",
-  "side": "inland",
-  "dir": "balsfjord",
+  "dir": "nkb",
   "lat": 69.2192,
   "lon": 19.5547,
   "drive": 70,
@@ -81,11 +266,136 @@
   ]
  },
  {
+  "id": "heia",
+  "name": "Heia",
+  "area": "E6",
+  "dir": "southwest",
+  "lat": 69.145,
+  "lon": 19.0506,
+  "drive": 95,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn"
+  ]
+ },
+ {
+  "id": "takvatnet",
+  "name": "Takvatnet",
+  "area": "Off the E6",
+  "dir": "southwest",
+  "lat": 69.1253,
+  "lon": 19.068,
+  "drive": 98,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "heia"
+  ]
+ },
+ {
+  "id": "bardufoss",
+  "name": "Bardufoss",
+  "area": "E6 south west",
+  "dir": "southwest",
+  "lat": 69.0639,
+  "lon": 18.512,
+  "drive": 127,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "heia"
+  ]
+ },
+ {
+  "id": "setermoen",
+  "name": "Setermoen",
+  "area": "E6 south",
+  "dir": "southwest",
+  "lat": 68.8609,
+  "lon": 18.3483,
+  "extra": true,
+  "drive": 156,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "heia",
+   "bardufoss"
+  ]
+ },
+ {
+  "id": "tamok",
+  "name": "Camp Tamok",
+  "area": "Tamokveien",
+  "dir": "tamokv",
+  "lat": 69.0936,
+  "lon": 19.7161,
+  "drive": 96,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn"
+  ]
+ },
+ {
+  "id": "holt",
+  "name": "Holt",
+  "area": "End of Tamokveien",
+  "dir": "tamokv",
+  "lat": 69.017,
+  "lon": 19.413,
+  "drive": 111,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn"
+  ]
+ },
+ {
+  "id": "overbygd",
+  "name": "Øverbygd",
+  "area": "Towards Takvatnet",
+  "dir": "tamokv",
+  "lat": 69.0286,
+  "lon": 19.2959,
+  "drive": 115,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "heia",
+   "takvatnet",
+   "holt"
+  ]
+ },
+ {
+  "id": "rostavatnet",
+  "name": "Lille Rostavatnet",
+  "area": "Rostadalsveien",
+  "dir": "tamokv",
+  "lat": 69.004,
+  "lon": 19.5831,
+  "drive": 116,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn"
+  ]
+ },
+ {
+  "id": "dividalen",
+  "name": "Dividalen",
+  "area": "Inner Troms",
+  "dir": "tamokv",
+  "lat": 68.9262,
+  "lon": 19.5178,
+  "drive": 128,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "holt"
+  ]
+ },
+ {
   "id": "hatteng",
   "name": "Hatteng",
   "area": "Storfjord",
-  "side": "inland",
-  "dir": "finland",
+  "dir": "storfjord",
   "lat": 69.2707,
   "lon": 19.9595,
   "drive": 94,
@@ -96,11 +406,40 @@
   ]
  },
  {
+  "id": "signaldalen",
+  "name": "Signaldalen",
+  "area": "Storfjord, view of Otertinden",
+  "dir": "storfjord",
+  "lat": 69.185,
+  "lon": 19.9921,
+  "drive": 105,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "oteren",
+   "hatteng"
+  ]
+ },
+ {
+  "id": "kitdalen",
+  "name": "Kitdalen",
+  "area": "Storfjord",
+  "dir": "storfjord",
+  "lat": 69.2421,
+  "lon": 20.0683,
+  "drive": 100,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "oteren",
+   "hatteng"
+  ]
+ },
+ {
   "id": "skibotn",
   "name": "Skibotn",
   "area": "Lyngenfjord",
-  "side": "inland",
-  "dir": "finland",
+  "dir": "storfjord",
   "lat": 69.3908,
   "lon": 20.2675,
   "drive": 118,
@@ -115,7 +454,6 @@
   "id": "lullefjellet",
   "name": "Lullefjellet",
   "area": "E8, Skibotndalen",
-  "side": "inland",
   "dir": "finland",
   "lat": 69.3135,
   "lon": 20.3853,
@@ -131,7 +469,6 @@
   "id": "border",
   "name": "Finnish border",
   "area": "E8, the pass",
-  "side": "inland",
   "dir": "finland",
   "lat": 69.1034,
   "lon": 20.7471,
@@ -148,7 +485,6 @@
   "id": "kilpisjarvi",
   "name": "Kilpisjärvi",
   "area": "E8, Finland",
-  "side": "inland",
   "dir": "finland",
   "lat": 69.0484,
   "lon": 20.7985,
@@ -163,10 +499,65 @@
   ]
  },
  {
+  "id": "keinovuopio",
+  "name": "Keinovuopio",
+  "area": "E8, across from Sweden",
+  "dir": "finland",
+  "lat": 68.8824,
+  "lon": 21.0287,
+  "drive": 179,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "oteren",
+   "hatteng",
+   "lullefjellet",
+   "border",
+   "kilpisjarvi"
+  ]
+ },
+ {
+  "id": "pousu",
+  "name": "Pousu",
+  "area": "E8, Finland",
+  "dir": "finland",
+  "lat": 68.856,
+  "lon": 21.127,
+  "drive": 182,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "oteren",
+   "hatteng",
+   "lullefjellet",
+   "border",
+   "kilpisjarvi"
+  ]
+ },
+ {
+  "id": "saarikoski",
+  "name": "Saarikoski",
+  "area": "E8, Finland",
+  "dir": "finland",
+  "lat": 68.81,
+  "lon": 21.2484,
+  "drive": 190,
+  "via": [
+   "laksvatn",
+   "nordkjosbotn",
+   "oteren",
+   "hatteng",
+   "lullefjellet",
+   "border",
+   "kilpisjarvi",
+   "keinovuopio",
+   "pousu"
+  ]
+ },
+ {
   "id": "kelottijarvi",
   "name": "Kelottijärvi",
   "area": "E8, Finland, far",
-  "side": "inland",
   "dir": "finland",
   "lat": 68.52,
   "lon": 22.02,
@@ -180,6 +571,8 @@
    "lullefjellet",
    "border",
    "kilpisjarvi",
+   "keinovuopio",
+   "pousu",
    "saarikoski"
   ]
  },
@@ -187,7 +580,6 @@
   "id": "karesuvanto",
   "name": "Karesuvanto",
   "area": "E8, Finland, far",
-  "side": "inland",
   "dir": "finland",
   "lat": 68.45,
   "lon": 22.48,
@@ -201,53 +593,10 @@
    "lullefjellet",
    "border",
    "kilpisjarvi",
+   "keinovuopio",
+   "pousu",
    "saarikoski",
    "kelottijarvi"
-  ]
- },
- {
-  "id": "tamok",
-  "name": "Tamok",
-  "area": "Tamokdalen",
-  "side": "inland",
-  "dir": "tamok",
-  "lat": 69.0935,
-  "lon": 19.6278,
-  "drive": 97,
-  "via": [
-   "laksvatn",
-   "nordkjosbotn"
-  ]
- },
- {
-  "id": "dividalen",
-  "name": "Dividalen",
-  "area": "Inner Troms",
-  "side": "inland",
-  "dir": "tamok",
-  "lat": 68.9262,
-  "lon": 19.5178,
-  "drive": 128,
-  "via": [
-   "laksvatn",
-   "nordkjosbotn",
-   "tamok"
-  ]
- },
- {
-  "id": "setermoen",
-  "name": "Setermoen",
-  "area": "E6 south",
-  "side": "inland",
-  "dir": "tamok",
-  "lat": 68.8609,
-  "lon": 18.3483,
-  "extra": true,
-  "drive": 156,
-  "via": [
-   "laksvatn",
-   "nordkjosbotn",
-   "heia"
   ]
  }
 ]

@@ -63,6 +63,13 @@ def space():
     return {"time": t + "Z", "windTime": w[-1][0] + "Z", "source": m[-1][1]["source"], "bz": avg("bz_gsm"), "bt": avg("bt"), "speed": round(sp), "density": lw.get("proton_density"),
             "eta": round(1.5e6/sp/60), "series": [[a + "Z", r["bz_gsm"]] for a, r in m if a >= since][::4], "ovation": ov, "power": hp}
 
+def cams_for(s, cams):
+    """Cameras chosen by hand for a place (covers in cams.json), otherwise the nearest ones: 4 of the sky and 2 of the road."""
+    kind = ("sky", "town", "road"); c = sorted((c for c in cams if s["id"] in c["covers"]), key=lambda c: (kind.index(c["kind"]), c["covers"].index(s["id"])))
+    if c: return c
+    km = lambda c: math.hypot((c["lat"] - s["lat"])*111.2, (c["lon"] - s["lon"])*111.2*math.cos(math.radians(s["lat"])))
+    n = sorted((c for c in cams if km(c) < 45), key=km); return [c for c in n if c["kind"] == "sky"][:4] + [c for c in n if c["kind"] == "road"][:2]
+
 def camera_check(cams):
     """When each camera last had a new picture. The page shows the pictures straight from their own servers."""
     now = datetime.now(UTC)
@@ -176,10 +183,10 @@ def main(out):
         s["best"] = best; a, b = max(math.ceil(START + d), math.ceil(now.hour + (24 if now.hour < 6 else 0) + now.minute/60)) - BASE, math.floor(LAST - d) - BASE
         gap = gaps.chance(E[s["id"]], a, b) if E and b > a else None
         road = roads.judge(s, {p["id"]: p for p in points}, fin)
-        out_spots.append({k: s[k] for k in ("id", "name", "area", "side", "dir", "extra", "drive", "lat", "lon") if k in s} | {"cloud": main_, "chance": chance,
+        out_spots.append({k: s[k] for k in ("id", "name", "area", "dir", "extra", "drive", "lat", "lon") if k in s} | {"cloud": main_, "chance": chance,
             "wind": s.get("wind"), "gust": s.get("gust"), "temp": s.get("temp"), "rain": s.get("rain"), "best": best, "gap": gap, "road": road, "via": s["via"], "models": {k: [None if x is None else round(100*x) for x in v] for k, v in per.items()},
             "gaps": [[gaps.chance(E[s["id"]], i, j) for j in range(i + 1, len(hours))] for i in range(len(hours) - 1)] if E else None,
-            "cams": [[c["doc"], c["id"]] for c in sorted((c for c in cams if s["id"] in c["covers"]), key=lambda c: (("sky", "town", "road").index(c["kind"]), c["covers"].index(s["id"])))]})
+            "cams": [[c["doc"], c["id"]] for c in cams_for(s, cams)]})
     out_spots.sort(key=lambda s: -(s["best"]["score"] if s["best"] else -999))
     doc = {"date": str(day), "updatedAt": datetime.now(UTC).isoformat(timespec="seconds"), "hours": [h % 24 for h in range(BASE, END+1)], "h0": BASE,
            "spots": out_spots, "mins": {p["id"]: p["drive"] for p in points}, "tt": tt, "pos": {p["id"]: [p["lat"], p["lon"]] for p in points}, "names": {p["id"]: p["name"] for p in points}, "kp": kp, "space": sw, "moon": {"lit": round(100*lit), "alt": [round(m[0], 1) for m in ms]}, "checks": checks, "t0": keys[0] + "Z", "cameras": camera_check(cams)}

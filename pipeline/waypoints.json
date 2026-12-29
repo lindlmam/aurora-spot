@@ -1,8 +1,4 @@
 [
- {"id":"tromso","name":"Tromsø","lat":69.652,"lon":18.955},
- {"id":"laksvatn","name":"Laksvatn","lat":69.3759,"lon":19.3739},
- {"id":"oteren","name":"Oteren","lat":69.2555,"lon":19.8839},
- {"id":"heia","name":"Heia","lat":69.145,"lon":19.051},
- {"id":"overbygd","name":"Øverbygd","lat":69.0286,"lon":19.2959},
- {"id":"saarikoski","name":"Saarikoski","lat":68.81,"lon":21.25}
+ {"id": "tromso", "name": "Tromsø", "lat": 69.652, "lon": 18.955},
+ {"id": "oteren", "name": "Oteren", "lat": 69.2555, "lon": 19.8839}
 ]
