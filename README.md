@@ -10,3 +10,7 @@ Shows where to drive from Tromsø tonight to see the northern lights: https://li
 - Test: `bash pipeline/run.sh site/data`, then `node tests/page_test.js` and `node tests/map_test.js` and `node tests/sos_test.js`, `node tests/ways_test.js` (which way to drive, from different places).
 
 The page never shows old data as tonight's. GitHub stops the schedule when a repository has had no commits for 60 days. Any commit starts it again.
+
+## Starting an update from the phone
+
+With a fine-grained GitHub key (repository aurora-spot only, permission Actions: read and write), Refresh also starts the workflow when the gap chance is more than 15 minutes old, and opening the page does so after an hour. The key is typed into the page, stays in that phone's storage under `ghkey` and is sent only to api.github.com. Never put a key into this repository. Without a key the page works as before. `tests/key_test.js` checks all of this against a pretend GitHub.

@@ -70,6 +70,7 @@ h3{font-size:18px;margin:14px 0 6px}
 #mapbar{display:flex;align-items:center;gap:10px;margin:8px 0 0}#mapbar input{flex:1}#mapbar b{min-width:50px;font-size:19px}
 #form{background:var(--deep);border-radius:12px;padding:14px;margin:0 0 12px;display:grid;gap:10px}#form input{font:inherit;width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}#form label{font-size:14px;color:var(--soft);display:grid;gap:4px}
 .my{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}.my .p{background:none;border:0;color:inherit;font:inherit;text-align:left;min-height:44px;padding:0;cursor:pointer}
+#ghk{font:inherit;width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink);padding:8px 12px;margin:4px 0 10px}#ghS ol{margin:0 0 12px;padding-left:22px}#ghS li{margin:0 0 6px}
 #oval{display:block;width:100%;border-radius:12px;background:#000;aspect-ratio:1}
 html{scroll-padding:90px 0 80px}#topbar{position:sticky;top:0;z-index:8;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) max(5vw,18px) 8px}#topbar .top{max-width:824px;margin:auto}#topbar .soft{font-size:14px;line-height:1.35}.topb{display:flex;gap:8px;flex:none}#topbar+*+*+header{padding-top:10px}.sosb{background:var(--rose);color:#35101a;border-color:var(--rose)}
 #sos{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:0 max(5vw,18px) calc(30px + env(safe-area-inset-bottom))}#sos .in{max-width:620px;margin:auto}
@@ -125,7 +126,7 @@ const form=on=>{$('ownf').hidden=!on;$('ownb').hidden=on;if(on)$('ownn').focus()
 $('owns').addEventListener('click',()=>{const n=$('ownn').value.trim(),t=$('ownt').value.trim();if(t.replace(/\D/g,'').length<3){$('ownt').focus();return}own.push({n:n||'My number',t});store();form(false)});
 $('ownl').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;if(b.dataset.s){own.splice(+b.dataset.i,1);store()}else{b.dataset.s=1;b.textContent='Sure?'}})}
 </script>
-<header><p class="soft" id="state" role="status"></p><div id="old" class="warn" hidden></div><div id="none" hidden><h1 id="noneh"></h1><p id="nonet"></p></div></header>
+<header><p class="soft" id="state" role="status"></p><p class="soft" id="jobt" role="status"></p><div id="old" class="warn" hidden></div><div id="none" hidden><h1 id="noneh"></h1><p id="nonet"></p></div></header>
 <main id="plan" hidden>
 <div data-v="tonight">
 <section style="padding-top:4px"><div class="set"><label>From <select id="from"></select></label></div>
@@ -134,6 +135,13 @@ $('ownl').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!
 <section><h2 id="hereh"></h2><div class="two" id="two"></div><div id="opts"></div><p class="soft" id="optn"></p></section>
 <section style="padding-top:0">
 <details id="allD"><summary>All places</summary><div><p class="soft">Brighter means a better chance of clear sky in that hour. Gap is the chance of at least one hour with low and mid cloud under half while you can be there. High cloud is not counted.</p><div id="list"></div></div></details>
+<details id="ghD"><summary>Let Refresh update the gap chance</summary><div>
+<p id="ghm" role="status"></p>
+<div id="ghS"><p class="soft">Refresh always loads new weather, solar wind, radar and cameras. The gap chance and the cloud maps are worked out on GitHub. With a key, this phone can start that too.</p>
+<ol><li><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=Aurora+website+refresh&amp;description=Lets+the+website+start+its+forecast+update&amp;expires_in=366&amp;actions=write">Open the key page on GitHub</a> and sign in.</li><li>Under Repository access, choose "Only select repositories" and pick aurora-spot.</li><li>Under Permissions, only Actions should be there, with Read and write.</li><li>Create the key, copy it and paste it here.</li></ol>
+<label class="soft" for="ghk">Key, starts with github_pat_</label><input id="ghk" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn go" id="ghs">Save and test</button>
+<p class="soft" style="margin-top:10px">The key is saved only on this phone and sent only to GitHub. Never send it to anyone.</p></div>
+<button class="btn" id="ghx" hidden>Remove the key from this phone</button></div></details>
 <details><summary>Sources and what was checked</summary><div><div id="checks"></div><p class="soft" style="margin-top:12px">Forecasts, radar and satellite: MET Norway, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, combined and simplified here. ICON: Deutscher Wetterdienst. GFS, Kp, solar wind and aurora: NOAA. Finnish roads: Fintraffic, <a href="https://www.digitraffic.fi/en/">digitraffic.fi</a>, CC BY 4.0. Cameras: Norsk Luftambulanse, Statens vegvesen and others through Yr, UiT, UEC Tokyo and Arctic Campers. Map: © OpenStreetMap contributors and Overture Maps Foundation. Drive times: OSRM and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. None of them has checked or approved this page.</p><p class="soft">Your position is rounded to about 1 km and sent only to MET Norway, for the cloud above you, and to OSRM, for drive times. This page does not store it. Places you add yourself are saved only on this phone, and their positions are sent to the same two services.</p></div></details>
 </section></div>
 <div data-v="place" hidden><section style="padding-bottom:6px"><button class="btn" id="back">Back</button><h1 id="pname" style="margin-top:14px"></h1><p id="psub"></p><p id="pgo"></p></section>
@@ -175,7 +183,7 @@ const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},kept=k
 let doc=null,sel=null,day=night(),stop=null,view_='tonight';
 const empty=(h,t)=>{$('when').textContent=nice(day);$('noneh').textContent=h;$('nonet').textContent=t;$('none').hidden=false;$('old').hidden=true;$('plan').hidden=true};
 function age(){if(!doc)return;const m=Math.round((Date.now()-new Date(doc.updatedAt))/6e4);
-$('when').innerHTML=nice(doc.date)+'<br>'+(busy?'Loading fresh weather…':`${liveAt?'Weather '+T(liveAt):'<span class="stale">Weather not fresh</span>'}<br><span class="${m>200?'stale':''}">Gap chance ${T(doc.updatedAt)}</span>`);
+$('when').innerHTML=nice(doc.date)+'<br>'+(busy?'Loading fresh weather…':`${liveAt?'Weather '+T(liveAt):'<span class="stale">Weather not fresh</span>'}<br><span class="${m>200?'stale':''}">${going?`Gap ${T(doc.updatedAt)}, updating`:`Gap chance ${T(doc.updatedAt)}`}</span>`);
  $('old').hidden=m<240;$('old').textContent=`The gap chance is ${Math.floor(m/60)} hours old. Check the cameras before you rely on it.`}
 // Views and the bar at the bottom
 const pos={};
@@ -441,7 +449,26 @@ $('oplay').addEventListener('click',async()=>{const b=$('oplay');if(ovt){clearIn
   if(ov.f.length<3)throw 0;let n=0;const st=()=>{const f=ov.f[Math.min(n,ov.f.length-1)];$('oval').src=f.u;$('ovt').textContent=`Forecast made at ${T(f.t)}, for about an hour later.`;n=(n+1)%(ov.f.length+4)};st();ovt=setInterval(()=>{if(view_!=='aurora'||document.hidden)return;st()},350);b.textContent='Stop'}catch{$('ovt').textContent='The moving pictures could not be loaded.';b.textContent='Play the last 8 hours'}b.disabled=false});
 // Live data, loaded by the phone itself. The gap chance, the maps and the road level come from the scheduled run in data/plan.json.
 const J=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(25000)});if(!r.ok)throw Error(u+' '+r.status);return r.json()};
-let liveAt=null,busy=0,last=0;
+let liveAt=null,busy=0,last=0,going=0,tried=0;
+// Starts the update on GitHub with the person's own key, then loads the result. Without a key nothing here runs.
+// The key stays in this phone's storage and goes only to api.github.com, never into a link or a file.
+const note=t=>$('jobt').textContent=t,nap=ms=>new Promise(r=>setTimeout(r,ms));
+const gh=async(k,p,b)=>{const r=await fetch('https://api.github.com/repos/lindlmam/aurora-spot/actions/workflows/update.yml/'+p,{method:b?'POST':'GET',cache:'no-store',signal:AbortSignal.timeout(20000),headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+k,...(b?{'Content-Type':'application/json'}:{})},body:b?JSON.stringify(b):undefined});if(!r.ok)throw Object.assign(Error('GitHub '+r.status),{s:r.status});return b?null:r.json()};
+const why=x=>x.s===401?'GitHub did not accept the key. It may have expired or been copied only in part.':x.s===403||x.s===404?'The key may not start the update. It needs the repository aurora-spot and Actions with Read and write.':x.s?`GitHub answered with error ${x.s}. Try again later.`:'GitHub could not be reached.';
+async function update(k,from,test){if(going)return;going=1;tried=Date.now();age();let told=0;
+ try{const newest=async()=>(await gh(k,'runs?per_page=1')).workflow_runs[0];let r=await newest(),old=null;
+  if(test||!r||r.status==='completed'){old=r?.id;await gh(k,'dispatches',{ref:'main'})}
+  told=1;test?.();note('GitHub is working out a new gap chance. It takes about 2 minutes, and the page then loads it by itself.');
+  for(const end=Date.now()+72e4;;){await nap(12000);try{r=await newest()}catch(x){if(x.s===401)throw x;r=null}if(r&&r.id!==old&&r.status==='completed')break;if(Date.now()>end)throw Object.assign(Error('slow'),{m:'GitHub is taking longer than usual. Tap Refresh again in a few minutes.'})}
+  if(r.conclusion!=='success')throw Object.assign(Error('failed'),{m:'The update on GitHub failed. The gap chance is still the one from before.'});
+  let D=null;for(let i=0;i<8;i++){D=await J('data/plan.json?'+Date.now()).catch(()=>null);if(D&&D.updatedAt!==from)break;D=null;await nap(8000)}
+  if(!D)throw Object.assign(Error('old'),{m:'The update is done, but the new gap chance is not here yet. Tap Refresh in a few minutes.'});
+  while(busy)await nap(300);going=0;note('');await refresh()}
+ catch(x){console.warn(String(x));going=0;age();if(test&&!told)throw x;note(x.m||'The gap chance was not updated. '+why(x))}}
+const ghui=t=>{const k=!!kept('ghkey');$('ghS').hidden=k;$('ghx').hidden=!k;$('ghm').textContent=t||(k?'On. Refresh also starts GitHub when the gap chance is more than 15 minutes old. Opening the page does it after an hour.':'');$('ghm').hidden=!$('ghm').textContent};
+$('ghs').addEventListener('click',async()=>{const k=$('ghk').value.trim();if(!/^github_pat_\w{20,}$/.test(k))return ghui(/^gh[a-z]_/.test(k)?'This is an old kind of key that opens much more than this website. Please make one with the link below.':'This does not look like a whole key. It starts with github_pat_.');
+ if(going)return ghui('An update is already running. Try again in 2 minutes.');$('ghs').disabled=true;ghui('Testing the key…');await update(k,doc?.updatedAt,()=>{keep('ghkey',k);$('ghk').value='';ghui(kept('ghkey')?'The key works and is saved. GitHub is updating now.':'The key works, but this phone does not let the page save it.')}).catch(x=>ghui(why(x)+' Nothing was saved.'));$('ghs').disabled=false});
+$('ghx').addEventListener('click',()=>{try{localStorage.removeItem('ghkey')}catch{}ghui('The key is removed from this phone. You can also delete it on GitHub, under Settings, Developer settings.')});ghui();
 const met=async(la,lo)=>Object.fromEntries((await J(`${AP}locationforecast/2.0/complete?lat=${la}&lon=${lo}`)).properties.timeseries.map(x=>[x.time.slice(0,13),x.data]));
 async function forecast(D){const tried=new Set();const h=D.hours.map((_,i)=>new Date(Date.parse(D.t0)+i*36e5).toISOString().slice(0,13)),q=[...D.spots],lit=D.moon.lit>50;let ok=0;
  const one=async()=>{for(let s;s=q.shift();){try{const b=await met(s.lat,s.lon);ok++;const put=(a,f)=>h.forEach((t,i)=>{if(b[t]){const v=f(b[t]);if(v!=null)a[i]=v}});
@@ -458,14 +485,15 @@ async function solar(){const S='https://services.swpc.noaa.gov/',z=t=>Date.parse
  if(p.status==='fulfilled'){const l=p.value.split('\n').filter(x=>x[0]==='2').map(x=>x.trim().split(/\s+/)).filter(x=>/^\d+$/.test(x[2])).at(-1);if(l)pw={time:l[1].replace('_','T')+'Z',gw:+l[2]}}
  return{time:t,windTime:v[0],source:M.at(-1)[1].source,bz:avg('bz_gsm'),bt:avg('bt'),speed:Math.round(v[1].proton_speed),density:v[1].proton_density,eta:Math.round(1.5e6/v[1].proton_speed/60),series:M.filter(x=>x[0]>=t-108e5).filter((_,i,l)=>i%4===(l.length-1)%4).map(x=>[x[0],x[1].bz_gsm,(V.findLast(y=>y[0]<=x[0])||v)[1].proton_speed]),ovation:ov,power:pw}}
 const say=t=>$('state').textContent=t;
-async function refresh(){if(busy)return;busy=1;$('now').disabled=true;say('');last=Date.now();age();day=night();let D;
+async function refresh(tap){if(busy)return;busy=1;$('now').disabled=true;say('');last=Date.now();age();day=night();let D;
  try{D=await J('data/plan.json?'+last)}catch{D=null}
+ const key=kept('ghkey'),min=D?Math.round((last-Date.parse(D.updatedAt))/6e4):0;if(key&&D&&!going){if(min>=(tap?15:60)&&(tap||last-tried>18e5))update(key,D.updatedAt);else note(tap?`The gap chance is only ${Math.max(min,0)} min old, so GitHub was not started again.`:'')}
  if(!D||D.date!==day){busy=0;$('now').disabled=false;say('');if(doc?.date===day){age();say('No connection. Showing what was loaded before.');return}doc=null;return empty(D?'No forecast yet for tonight':"Can't load the forecast",D?'It appears here after the next run, from about midday. Old forecasts are never shown as tonight\'s.':'Check your connection and tap Refresh.')}
  stamp=last;await addMine(D).catch(x=>console.warn(String(x)));if(!doc){doc=D;show()}ask();
  const[f,w]=await Promise.allSettled([forecast(D),solar()]),ok=f.value||0;D.space=w.status==='fulfilled'?w.value:null;
  const me=doc.tt.me,p=doc.pos.me;if(me){D.tt.me=me;D.tt.tromso.me=0;D.pos.me=p;D.names.me=doc.names.me}liveAt=ok>=D.spots.length*.8?Date.now():null;doc=D;busy=0;show();
  say([ok===D.spots.length?'':ok?`Fresh weather loaded for ${ok} of ${D.spots.length} places. Tap Refresh for the rest.`:'Fresh weather could not be loaded.',D.space?'':'Solar wind could not be loaded.'].join(' ').trim());busy=0;$('now').disabled=false}
-$('now').addEventListener('click',refresh);
+$('now').addEventListener('click',()=>refresh(1));
 new ResizeObserver(()=>{if(view_==='place'||view_==='cams')render();lm?.invalidateSize()}).observe(document.body);
 // Loads again after ten minutes, but only while the page is on screen.
 const tick=()=>{if(document.hidden)return;if(night()!==day||Date.now()-last>6e5)refresh();else if(doc){age();if(view_==='tonight'&&!document.activeElement?.matches('select'))render()}};
