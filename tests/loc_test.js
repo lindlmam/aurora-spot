@@ -1,0 +1,11 @@
+// Location far away, rough, or fine, on a wide computer screen. Weather sources are switched off. Usage: node loc_test.js [screenshot folder]
+const {chromium}=require('playwright-core'),fs=require('fs'),path=require('path');const S=path.join(__dirname,'../site'),OUT=process.argv[2]||'/tmp/shots';fs.mkdirSync(OUT,{recursive:true});
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+for(const[n,g]of Object.entries({far:{latitude:59.33,longitude:18.07,accuracy:900},rough:{latitude:68.86,longitude:18.35,accuracy:60000},fine:{latitude:69.65,longitude:18.955,accuracy:30}})){
+const c=await b.newContext({viewport:{width:1195,height:900},serviceWorkers:'block',geolocation:g,permissions:['geolocation']}),p=await c.newPage();p.on('pageerror',x=>console.log('PAGEERR',x.message));
+await p.route('**/*',r=>{const u=new URL(r.request().url());if(u.host!=='localhost:8127')return u.host==='api.met.no'?r.fulfill({json:{properties:{timeseries:[]}},headers:{'access-control-allow-origin':'*'}}):r.abort();const f=path.join(S,u.pathname==='/'?'index.html':u.pathname);return fs.existsSync(f)?r.fulfill({body:fs.readFileSync(f),contentType:{'.html':'text/html','.json':'application/json','.js':'text/javascript','.css':'text/css'}[path.extname(f)]||'text/plain'}):r.fulfill({status:404})});
+const say=async w=>console.log(n,w,'| from',await p.inputValue('#from'),'|',await p.textContent('#loc'),'|',await p.textContent('#head'));
+await p.goto('http://localhost:8127/');await p.waitForFunction(()=>!document.getElementById('now').disabled,null,{timeout:60000});await p.waitForTimeout(800);await say('open');await p.screenshot({path:`${OUT}/loc_${n}.png`});
+await p.selectOption('#from','me');await p.waitForTimeout(1200);await say('picked');await p.click('#now');await p.waitForTimeout(400);await p.waitForFunction(()=>!document.getElementById('now').disabled);await p.waitForTimeout(800);await say('refresh');
+await p.click('#sosb');await p.waitForTimeout(600);console.log('  SOS',await p.textContent('#sospos'));await p.click('#sosx');await p.click('#bar [data-t=map]');await p.waitForTimeout(800);await p.click('#mme');await p.waitForTimeout(6500);console.log('  map',await p.textContent('#mt'),'|',await p.locator('.pl.me').count());await c.close()}
+await b.close()})()
