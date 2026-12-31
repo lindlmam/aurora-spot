@@ -77,11 +77,12 @@ def enlil(hours):
     return out
 
 def cams_for(s, cams):
-    """Cameras chosen by hand for a place (covers in cams.json), otherwise the nearest ones: 4 of the sky and 2 of the road."""
+    """Cameras chosen by hand for a place (covers in cams.json), topped up to 2 sky pictures within 45 km. Without a choice the nearest ones: 4 of the sky and 2 of the road."""
     kind = ("sky", "town", "road"); c = sorted((c for c in cams if s["id"] in c["covers"]), key=lambda c: (kind.index(c["kind"]), c["covers"].index(s["id"])))
-    if c: return c
-    km = lambda c: math.hypot((c["lat"] - s["lat"])*111.2, (c["lon"] - s["lon"])*111.2*math.cos(math.radians(s["lat"])))
-    n = sorted((c for c in cams if km(c) < 45), key=km); return [c for c in n if c["kind"] == "sky"][:4] + [c for c in n if c["kind"] == "road"][:2]
+    km = lambda c: math.hypot((c["lat"]-s["lat"])*111.2, (c["lon"]-s["lon"])*111.2*math.cos(math.radians(s["lat"])))
+    n = sorted((x for x in cams if x.get("lat") is not None and km(x) < 45), key=km); sky = lambda l: [x for x in l if x["kind"] == "sky" and "url" in x]
+    if c: return c + [x for x in sky(n) if x not in c][:max(0, 2 - len(sky(c)))]
+    return sky(n)[:4] + [x for x in n if x["kind"] == "road"][:2] + [x for x in n if "link" in x][:3]
 
 def camera_check(cams):
     """When each camera last had a new picture. The page shows the pictures straight from their own servers."""
@@ -92,7 +93,7 @@ def camera_check(cams):
             t = parsedate_to_datetime(t) if t else None
             return c | {"ok": ok, "time": t and t.isoformat(), "old": bool(t and now - t > timedelta(hours=1.5))}
         except Exception as e: print("camera failed", c["id"], repr(e), file=sys.stderr); return c | {"ok": False, "time": None, "old": False}
-    with ThreadPoolExecutor(6) as ex: return list(ex.map(one, cams))
+    with ThreadPoolExecutor(6) as ex: return list(ex.map(lambda c: c if "link" in c else one(c), cams))   # Cameras with "link" are only linked to: their owner does not allow the pictures here.
 
 def main(out):
     now = datetime.now(OSLO)

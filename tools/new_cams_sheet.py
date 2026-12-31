@@ -2,7 +2,7 @@
 import io, json, sys, urllib.request
 from pathlib import Path
 from PIL import Image, ImageDraw
-C = json.loads((Path(__file__).parent/"../pipeline/cams.json").read_text()); C = [c for c in C if c["id"] in "hatteng rasteby berghei1 berghei2 reinoya sorkjosen2 sorkjosen3 skjervoy1 reisa2 tromsdalen finnsaeter stongland".split()]
+C = json.loads((Path(__file__).parent/"../pipeline/cams.json").read_text()); C = [c for c in C if c["id"] in "hatteng rasteby berghei1 berghei2 reinoya sorkjosen2 sorkjosen3 skjervoy1 reisa2 tromsdalen finnsaeter stongland".split() and "url" in c]
 W = Image.new("RGB", (1500, 200*((len(C)+4)//5))); d = ImageDraw.Draw(W)
 for k, c in enumerate(C):
     x, y = k%5*300, k//5*200
