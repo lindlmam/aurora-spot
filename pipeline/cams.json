@@ -53,5 +53,6 @@
 {"id": "perskogen2", "doc": "finland", "name": "E8 Perskogen, view 2", "kind": "road", "url": "https://www.yr.no/webcams/3/600/3000448_2", "covers": ["border", "kilpisjarvi"], "lat": 69.1611, "lon": 20.7503},
 {"id": "fi-kilpis", "doc": "finland", "name": "E8 at Kilpisjärvi", "kind": "road", "url": "https://weathercam.digitraffic.fi/C1453501.jpg", "covers": ["kilpisjarvi", "border"], "lat": 69.0167, "lon": 20.8742},
 {"id": "fi-kelo", "doc": "finland", "name": "E8 at Kelottijärvi", "kind": "road", "url": "https://weathercam.digitraffic.fi/C1458501.jpg", "covers": ["kelottijarvi"], "lat": 68.5199, "lon": 22.0232},
-{"id": "fi-kare", "doc": "finland", "name": "E8 near Karesuvanto", "kind": "road", "url": "https://weathercam.digitraffic.fi/C1458601.jpg", "covers": ["karesuvanto"], "lat": 68.4719, "lon": 22.4119}
+{"id": "fi-kare", "doc": "finland", "name": "E8 near Karesuvanto", "kind": "road", "url": "https://weathercam.digitraffic.fi/C1458601.jpg", "covers": ["karesuvanto"], "lat": 68.4719, "lon": 22.4119},
+{"id": "kiruna", "doc": "finland", "name": "Kiruna all-sky, Sweden", "kind": "sky", "url": "https://www.irf.se/alis/allsky/krn/latest_small.jpeg", "covers": [], "note": "The whole sky above Kiruna, about 135 km south of Kilpisjärvi. North is up, east is left. The time in the picture is UTC. Picture: Kiruna Atmospheric and Geophysical Observatory, Swedish Institute of Space Physics, CC BY 4.0."}
 ]
