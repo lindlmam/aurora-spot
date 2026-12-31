@@ -167,7 +167,6 @@ $('ownl').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!
 <div data-v="cams" hidden><section><h2>Cameras</h2><div class="set"><label>Area <select id="ca"></select></label><div class="seg" id="ck" role="group" aria-label="Kind of camera"><button class="btn" data-k="sky">Sky</button><button class="btn" data-k="road">Road</button></div></div><p class="soft" id="cn"></p><div hidden><canvas id="cmap" role="img" aria-label="Map of the cameras" style="margin-top:4px"></canvas><p class="soft" style="margin-top:8px">The numbers match the pictures and links. Green shows the sky, yellow only a road or town. A shaded wedge is the way a camera looks, where that is known.</p></div><div class="cams" id="clist"></div><p class="soft">Road cameras: Statens vegvesen (<a href="https://data.norge.no/nlod/en/2.0">NLOD</a>) and Fintraffic / digitraffic.fi (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). All owners are named at the bottom of Tonight, under Sources.</p></section>
 <section id="links"><h2>Only on other pages</h2>
 <a href="https://www.youtube.com/@Starlapland/streams">Kilpisjärvi sky, live video on YouTube</a>
-<div id="kv" style="padding:12px 0"><button class="btn" id="kvb">Play the Kilpisjärvi live video here</button><p class="soft" style="margin:8px 0 0">It uses mobile data. If it says the video is not available, there is no live stream right now, or it only plays on YouTube.</p></div>
 <a href="https://fabianwimmer.com/abisko-allsky-webcam-live-northern-lights-weather/">Abisko sky camera</a>
 <a href="https://www.irf.se/en/observatory-activities/allsky-camera/">Kiruna sky camera, also with a video of the last hours</a>
 <a href="https://fox.phys.uit.no/ASC/ASC02.html">Andøya sky camera, from the university in Tromsø</a>
@@ -200,7 +199,7 @@ $('when').innerHTML=nice(doc.date)+'<br>'+(busy?'Loading fresh weather…':`${li
  $('old').hidden=m<240;$('old').textContent=`The gap chance is ${Math.floor(m/60)} hours old. Check the cameras before you rely on it.`}
 // Views and the bar at the bottom
 const pos={};
-function go(v,top){if(v!=='cams'&&$('kvf'))$('kvb').click();pos[view_]=scrollY;view_=v;document.querySelectorAll('[data-v]').forEach(d=>d.hidden=d.dataset.v!==v);
+function go(v,top){pos[view_]=scrollY;view_=v;document.querySelectorAll('[data-v]').forEach(d=>d.hidden=d.dataset.v!==v);
  const on=v==='place'?'tonight':v;document.querySelectorAll('#bar button').forEach(b=>b.dataset.t===on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  render();scrollTo(0,top?0:pos[v]||0)}
 function render(){if(!doc||$('plan').hidden)return;({tonight,place:draw,map:bigmap,radar,cams,aurora:()=>{wind();kp();oval()}})[view_]()}
@@ -490,8 +489,6 @@ $('oplay').addEventListener('click',async()=>{const b=$('oplay');if(ovt){clearIn
   if(ov.f.length<3)throw 0;let n=0;const st=()=>{const f=ov.f[Math.min(n,ov.f.length-1)];$('oval').src=f.u;$('ovt').textContent=`Forecast made at ${T(f.t)}, for about an hour later.`;n=(n+1)%(ov.f.length+4)};st();ovt=setInterval(()=>{if(view_!=='aurora'||document.hidden)return;st()},350);b.textContent='Stop'}catch{$('ovt').textContent='The moving pictures could not be loaded.';b.textContent='Play the last 8 hours'}b.disabled=false});
 // Live data, loaded by the phone itself. The gap chance, the maps and the road level come from the scheduled run in data/plan.json.
 const J=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(25000)});if(!r.ok)throw Error(u+' '+r.status);return r.json()};
-// The live video loads only after a tap, and goes away when the Cameras page is left.
-$('kvb').addEventListener('click',()=>{const f=$('kvf');if(f){f.remove();$('kvb').textContent='Play the Kilpisjärvi live video here';return}const i=document.createElement('iframe');i.id='kvf';i.title='Live video of the sky in Kilpisjärvi, by Starlapland';i.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';i.allowFullscreen=true;i.referrerPolicy='strict-origin-when-cross-origin';i.style.cssText='display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#0a1828;margin-top:12px';i.src='https://www.youtube-nocookie.com/embed/live_stream?channel=UC-whuqv4HIi1O9hh9CHpPJg&autoplay=1&mute=1&playsinline=1';$('kvb').after(i);$('kvb').textContent='Stop the live video'});
 // Links to other pages open in a new tab, so that this page stays open.
 document.addEventListener('click',ev=>{const a=ev.target.closest?.('a[href^="http"]');if(a){a.target='_blank';a.rel='noopener'}},true);
 document.querySelectorAll('.yr').forEach(x=>x.textContent=new Date().getFullYear());
