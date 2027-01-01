@@ -208,7 +208,8 @@ def main(out):
             "gaps": [[gaps.chance(E[s["id"]], i, j) for j in range(i + 1, len(hours))] for i in range(len(hours) - 1)] if E else None,
             "cams": [[c["doc"], c["id"]] for c in cams_for(s, cams)]})
     out_spots.sort(key=lambda s: -(s["best"]["score"] if s["best"] else -999))
-    doc = {"date": str(day), "updatedAt": datetime.now(UTC).isoformat(timespec="seconds"), "hours": [h % 24 for h in range(BASE, END+1)], "h0": BASE,
+    doc = {"date": str(day), "updatedAt": datetime.now(UTC).isoformat(timespec="seconds"), "weatherAt": datetime.now(UTC).isoformat(timespec="seconds") if sum("met" in s for s in spots) >= .8*len(spots) else None,
+           "hours": [h % 24 for h in range(BASE, END+1)], "h0": BASE,
            "spots": out_spots, "mins": {p["id"]: p["drive"] for p in points}, "tt": tt, "pos": {p["id"]: [p["lat"], p["lon"]] for p in points}, "names": {p["id"]: p["name"] for p in points}, "kp": kp, "enlil": en, "space": sw, "moon": {"lit": round(100*lit), "alt": [round(m[0], 1) for m in ms]}, "checks": checks, "t0": keys[0] + "Z", "cameras": camera_check(cams)}
     Path(out).write_text(json.dumps(doc, ensure_ascii=False))
     hh = lambda h: f"{int(h)%24:02d}:{round(h%1*60)%60:02d}"

@@ -23,7 +23,7 @@ const run=async(name,o,f)=>{const st={at:Date.now()-o.age*6e4,runs:[{id:1,status
  const t=async s=>(await p.textContent(s)).trim();await f({p,st,t,ready,shot:n=>p.screenshot({path:`${OUT}/${n}.png`})}).catch(x=>console.log('FAIL',name,x.message.slice(0,300)));
  console.log(name,'| started',st.sent,'| calls',st.calls,'| key leaked',st.leak);await c.close()};
 const tap=async({p,ready})=>{await p.click('#now');await p.waitForTimeout(300);await ready()};
-const done=(p)=>p.waitForFunction(()=>!/updating/.test(document.getElementById('when').textContent)&&!document.getElementById('now').disabled&&!/working out/.test(document.getElementById('jobt').textContent),null,{timeout:60000});
+const done=(p)=>p.waitForFunction(()=>!/updating/.test(document.getElementById('when').textContent)&&!document.getElementById('now').disabled&&!/is loading a new/.test(document.getElementById('jobt').textContent),null,{timeout:60000});
 const open=p=>p.evaluate(()=>{const d=document.getElementById('ghD');d.open=true;d.scrollIntoView()});
 await Promise.all([
 run('NO KEY',{age:40},async x=>{await tap(x);console.log(' no key:',await x.t('#jobt')||'(quiet)')}),

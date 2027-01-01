@@ -1,13 +1,14 @@
 # Aurora spot
 Shows where to drive from Tromsø tonight to see the northern lights: https://lindlmam.github.io/aurora-spot/
 
-- `site/` is the page. It loads cloud, solar wind, radar, satellite and camera pictures straight from their sources, and ranks the places from where the phone is.
-- `pipeline/` runs every 30 minutes in GitHub Actions. It works out the chance of a gap in the cloud, the cloud maps and the road level, and publishes them with the page.
+- `site/` is the page. It loads solar wind, radar, satellite and camera pictures straight from their sources, and ranks the places from where the phone is.
+- `pipeline/` runs every 30 minutes in GitHub Actions. It loads the MET Norway forecast of all places once for everyone, works out the chance of a gap in the cloud, the cloud maps and the road level, and publishes them with the page.
 - Places are in `pipeline/places.json` (then run `pipeline/routes.py`), cameras in `pipeline/cams.json` (`url` shows the picture, `link` only links to it. Norsk Luftambulanse, `yr.no/webcams/1/`, refused other use on 31 December 2026, so never load those pictures). Each place has a group in `dir`; `HUB` in `site/index.html` says which groups each direction leads to, seen from each junction.
 - `site/base.json` (coast, lakes, roads, borders) and `site/poi.json` (parking, toilets, fuel, viewpoints) come from `tools/base_map.py`, made from Overture Maps and OpenStreetMap data (ODbL). `site/vendor/` holds Leaflet 1.9.4.
+- MET Norway allows 20 requests a second for the whole app, and the drive time service 1. So a phone asks MET only for its own position, its own places and, when the shared copy is over an hour old, the 2 best places and the open one. Stored drive times are used within 3 km of a known place.
 - Places a visitor adds are saved only in their own browser.
 - The SOS page is plain HTML in `site/index.html` with its own small script, so it opens even when the forecast cannot load. Numbers were checked on 29 December 2026; check them again now and then.
-- Test: `bash pipeline/run.sh site/data`, then `node tests/page_test.js` and `node tests/map_test.js` and `node tests/sos_test.js`, `node tests/ways_test.js` (which way to drive, from different places).
+- Test: `bash pipeline/run.sh site/data`, then `node tests/page_test.js` and `node tests/map_test.js` and `node tests/sos_test.js`, `node tests/ways_test.js`, `node tests/shared_test.js` (requests per phone) (which way to drive, from different places).
 
 The page never shows old data as tonight's. GitHub stops the schedule when a repository has had no commits for 60 days. Any commit starts it again.
 
