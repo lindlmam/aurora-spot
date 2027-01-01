@@ -60,8 +60,12 @@ def space():
     if age > 60: raise RuntimeError(f"newest Bz is {age:.0f} min old")
     since = (datetime.fromisoformat(t) - timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M"); last = [r for a, r in m if a >= (datetime.fromisoformat(t) - timedelta(minutes=9)).strftime("%Y-%m-%dT%H:%M")]
     lw = w[-1][1]; sp = lw["proton_speed"]; avg = lambda k: round(sum(r[k] for r in last)/len(last), 1)
+    def near(a):  # speed, and density averaged over the 4 minutes up to a (None when not measured)
+        o = (datetime.fromisoformat(a) - timedelta(minutes=4)).strftime("%Y-%m-%dT%H:%M:%S"); before = [r for b, r in w if b <= a]
+        d = [r["proton_density"] for b, r in w if o < b <= a and r.get("proton_density") is not None]
+        return (before[-1] if before else lw)["proton_speed"], round(sum(d)/len(d), 2) if d else None
     return {"time": t + "Z", "windTime": w[-1][0] + "Z", "source": m[-1][1]["source"], "bz": avg("bz_gsm"), "bt": avg("bt"), "speed": round(sp), "density": lw.get("proton_density"),
-            "eta": round(1.5e6/sp/60), "series": [[a + "Z", r["bz_gsm"]] for a, r in m if a >= since][::4], "ovation": ov, "power": hp}
+            "eta": round(1.5e6/sp/60), "series": [[a + "Z", r["bz_gsm"], *near(a)] for a, r in m if a >= since][::4], "ovation": ov, "power": hp}
 
 def enlil(hours):
     """Solar wind speed and density at Earth from NOAA's WSA-Enlil model, one value per hour (mean over that hour)."""
