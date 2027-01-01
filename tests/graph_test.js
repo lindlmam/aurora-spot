@@ -1,0 +1,12 @@
+// Density and speed graphs with made-up solar wind, served only inside this test. Usage: node graph_test.js [screenshot folder]
+const {chromium}=require('playwright-core'),fs=require('fs'),path=require('path'),SITE=path.join(__dirname,'../site'),OUT=process.argv[2]||'/tmp/shots';fs.mkdirSync(OUT,{recursive:true});
+const CASES={low:[i=>i===100?1.9:1+.1*Math.sin(i/5),i=>410+i%3],mid:[i=>4+i*.08,i=>430+i],high:[i=>18+i%4,i=>720+i/4],gap:[i=>i>60&&i<100?null:2,i=>i>60&&i<100?null:500]};
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+for(const[n,[d,v]]of Object.entries(CASES)){const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1.5,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',x=>console.log('PAGEERR',x.message));
+ const now=Date.now(),row=(i,o)=>({time_tag:new Date(now-(180-i)*6e4).toISOString().slice(0,19),active:true,source:'TEST',...o}),all=f=>Array.from({length:180},(_,i)=>row(i,f(i))),cors={'access-control-allow-origin':'*'};
+ await p.route('**/*',r=>{const u=new URL(r.request().url());if(u.pathname.endsWith('rtsw_mag_1m.json'))return r.fulfill({json:all(i=>({bz_gsm:3*Math.sin(i/20),bt:5})),headers:cors});if(u.pathname.endsWith('rtsw_wind_1m.json'))return r.fulfill({json:all(i=>({proton_speed:v(i),proton_density:d(i)})),headers:cors});
+  if(u.host!=='localhost:8126')return r.abort();const f=path.join(SITE,u.pathname==='/'?'index.html':u.pathname);return fs.existsSync(f)?r.fulfill({body:fs.readFileSync(f),contentType:{'.html':'text/html','.json':'application/json','.js':'text/javascript'}[path.extname(f)]||'text/plain'}):r.fulfill({status:404})});
+ await p.goto('http://localhost:8126/');await p.waitForFunction(()=>!document.getElementById('now').disabled,null,{timeout:50000});await p.click('#bar [data-t=aurora]');await p.waitForTimeout(300);
+ console.log(n,await p.evaluate(()=>['d','s'].map(k=>{const g=document.getElementById('g-'+k),y=[...g.querySelectorAll('polyline')].flatMap(l=>l.getAttribute('points').split(' ').map(q=>+q.split(',')[1]));return[g.getAttribute('aria-label').match(/from .*/)[0],'y',Math.min(...y),Math.max(...y),'lines',g.querySelectorAll('polyline').length,g.nextElementSibling.textContent,Math.min(...y)<19.9||Math.max(...y)>96.1?'FAIL':'ok'].join(' ')}).join(' || ')));
+ await p.addStyleTag({content:'#bar,header{display:none!important}'});await p.locator('#sw').screenshot({path:`${OUT}/g_${n}.png`});await c.close()}
+await b.close()})();
